@@ -33,7 +33,7 @@ There is also a separate official-organization project, [preloader-android](http
 | Build system | CMake + Android NDK |
 | Initial Minecraft target | Bedrock 1.26.70 |
 | Loader integration target | Android PreLoader / LeviLauncher |
-| Current state | Build scaffold only |
+| Current state | Experimental Android adapter layer; not yet a LeviLamina runtime |
 
 ## Repository map
 
