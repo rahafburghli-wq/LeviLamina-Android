@@ -17,7 +17,7 @@ void* SignatureView::uncachedResolve(std::span<std::byte> range) const {
         return nullptr;
     }
 
-    const auto* const bytes = range.data();
+    auto* const bytes = range.data();
     const std::size_t lastOffset = range.size() - signatureSize;
 
     for (std::size_t offset = 0; offset <= lastOffset; ++offset) {
