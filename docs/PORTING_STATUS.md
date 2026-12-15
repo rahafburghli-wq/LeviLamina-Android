@@ -11,12 +11,15 @@ Last reviewed: 2026-12-15
 | GitHub repository | Done | Public Android-only workspace |
 | Android NDK / CMake scaffold | Added | ARM64-only compile target |
 | Android logcat utility | Compiled | Low-level Android logcat writer |
-| Android core console-output adapter | Compiled | Implements upstream `ll::io::defaultOutputImpl` by forwarding core output to logcat; compile-checked, not yet linked into the full core |
+| Android core console-output adapter | Compiled + link-checked | Implements upstream `ll::io::defaultOutputImpl` and links against the Android logcat platform library; not yet linked into the full core |
+| Android stdout/stderr redirector | Compiled | POSIX `dup`/`dup2` adapter for an Android file descriptor; not yet runtime-tested |
+| Android global allocation operators | Compiled | Reuses the Bionic `IMemoryAllocator` for LeviLamina `new`/`delete`; full-core allocator behavior is not yet runtime-tested |
 | Android system utilities | Compiled | ELF module lookup, dynamic loading, OS/time/locale; executable image range narrowed to ELF RX segment |
 | Android memory adapter | Compiled | mprotect protection changes; no thread suspension; runtime code patching remains unvalidated |
+| Android allocator | Compiled | Bionic malloc/posix_memalign/malloc_usable_size; dual mapping depends on Android allowing memfd-backed RW/RX mappings |
 | Android thread names | Compiled | Current-thread pthread naming only |
 | Android filesystem helpers | Compiled | Standard reads/writes; PE version metadata not applicable |
-| CI workflow | Passing | Adapter compile check against pinned LeviLamina APIs and Android PreLoader cc08b40a (launcher submodule) headers; test-only shims cover unrelated generated Bedrock headers |
+| CI workflow | Passing | ARM64 adapter compile check against pinned LeviLamina and Android PreLoader headers, plus link-only output probe; test-only shims cover unrelated generated Bedrock headers |
 | Upstream source inventory | Started | See [UPSTREAM_AUDIT.md](UPSTREAM_AUDIT.md); Windows x64 is the upstream target at the pinned snapshot |
 | Android PreLoader API bridge | Compiled | Hook bridge plus compile-only PL_REGISTER_MOD lifecycle probe; actual LeviLamina entrypoint is not implemented |
 | LeviLamina core port | Not started | No upstream core implementation is built here yet |
@@ -43,12 +46,14 @@ Last reviewed: 2026-12-15
 - [x] Compile Android system, file, thread, allocator, memory, hook and symbol adapters against pinned API headers.
 - [x] Compile-check the Android PreLoader lifecycle registration contract against the exact cc08b40a submodule commit referenced by the unlocked LeviLauncher source.
 - [x] Compile-check Android core console output forwarding to logcat.
+- [x] Link-check the core console-output adapter against the Android logcat platform library.
+- [x] Compile-check Android stdout/stderr redirection and global allocation operators.
 - [ ] Link the full LeviLamina core and runtime.
-- [ ] Add a minimal native test harness.
+- [ ] Add a minimal native runtime test harness.
 
 ### M2 — Loader contract
 
-- [x] Confirm the PreLoader submodule commit used by the unlocked LeviLauncher source (cc08b40a); the specific installed v1.7.8 APK/source pairing still needs confirmation.
+- [x] Confirm the PreLoader submodule commit used by the unlocked launcher source (cc08b40a); the specific installed v1.7.8 APK/source pairing still needs confirmation.
 - [x] Confirm the public PL_REGISTER_MOD lifecycle symbol and phase signatures at compile time.
 - [ ] Implement and load the actual LeviLamina PLGetModRegistration entrypoint.
 - [ ] Build and load a minimal harmless test mod through the real launcher path.
@@ -58,7 +63,7 @@ Last reviewed: 2026-12-15
 
 - [x] Inventory the first Windows-specific platform implementations.
 - [ ] Complete the full source inventory.
-- [x] Implement the first Android platform, allocator, symbol and hook bridge adapters.
+- [x] Implement the first Android platform, allocator, symbol, hook, output and basic I/O adapters.
 - [ ] Replace remaining Windows-only platform services in the actual core build.
 - [ ] Define the first supported ll API subset.
 - [ ] Add API-level compile and runtime tests.
