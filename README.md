@@ -10,8 +10,8 @@ This is not an official LeviMC project and is not affiliated with Mojang or Micr
 
 - An Android NDK/CMake platform target for ARM64.
 - Android implementations for ELF module lookup, dynamic libraries, filesystem access, pthread naming, Bionic allocation, dual mappings and memory protection.
-- A hook/symbol bridge to Android PreLoader 0.2.3, with explicit limitations around register-save options, hidden ELF symbols and global thread suspension.
-- A GitHub Actions check that compiles the adapters against pinned LeviLamina and Android PreLoader API headers. Narrow test-only shims isolate unrelated generated Bedrock/reflection helpers; this does not verify the full core build.
+- A hook/symbol bridge to the exact Android PreLoader submodule commit used by the unlocked LeviLauncher source, with explicit limitations around register-save options, hidden ELF symbols and global thread suspension.
+- A GitHub Actions check that compiles the adapters against pinned LeviLamina API headers and the launcher's Android PreLoader submodule API headers. Narrow test-only shims isolate unrelated generated Bedrock/reflection helpers; this does not verify the full core build.
 - A compile-only check of the PreLoader C++ lifecycle registration contract; the actual LeviLamina entrypoint is still missing.
 - Architecture and compatibility audit notes for the upstream Windows-specific code.
 
