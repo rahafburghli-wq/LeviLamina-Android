@@ -35,6 +35,7 @@ public:
 };
 
 inline CompileCheckUnexpected makeErrorCodeError(std::error_code) { return {}; }
+inline CompileCheckUnexpected makeErrorCodeError(std::errc) { return {}; }
 inline CompileCheckUnexpected makeDeserStringTypeError() { return {}; }
 
 } // namespace ll
