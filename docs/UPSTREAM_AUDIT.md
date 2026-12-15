@@ -50,12 +50,16 @@ The original port files in this repository are stored under `port/src/common/and
 
 ## Port work already authored
 
-- `SystemUtils_android.cpp` implements Android module discovery, Bedrock image range selection, dynamic library APIs, time, locale, system info and environment helpers.
-- `Memory_android.cpp` implements page-protection changes using `/proc/self/maps` and `mprotect`; it does not pause other game threads and is not yet safe for live patching.
-- `ThreadName_android.cpp` implements current-thread names using pthread APIs. Cross-thread thread-ID mapping remains unsupported.
+- `SystemUtils_android.cpp` implements Android module discovery, Bedrock image-range lookup from the executable ELF segment, dynamic library APIs, time, locale, system info and environment helpers.
+- `Memory_android.cpp` implements page-protection changes using `/proc/self/maps` and `mprotect`; it does not pause other game threads.
+- `MemoryAllocator_android.cpp` implements Bionic allocation, `malloc_usable_size`, dual RW/RX mappings backed by `memfd_create`, and the Android vtable-index unsupported result.
+- `Hook_android.cpp` bridges the `ll::` hook API to the public Android PreLoader hook API. Only `SaveNone` is supported; register-save options return failure.
+- `Symbol_android.cpp` resolves dynamic ELF symbols only; non-exported/stripped symbols remain unsupported.
+- `ThreadName_android.cpp` implements current-thread names using pthread APIs. `GlobalThreadPauser_android.cpp` is a no-op because safe global suspension is not exposed.
 - `FileUtils_android.cpp` implements standard filesystem reads/writes. PE version-resource lookup returns no value on Android.
+- `PreLoaderLifecycleCompileCheck.cpp` verifies the PL C++ lifecycle registration shape at compile time only.
 
-CI compiles these files against pinned upstream headers. A successful adapter compile is not a full LeviLamina build.
+CI passes for these adapters against pinned upstream LeviLamina and Android PreLoader 0.2.3 public headers. The check uses narrow test-only shims for generated Bedrock headers. It is not a full core build.
 
 ## Remaining integration gates
 
