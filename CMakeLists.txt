@@ -22,3 +22,15 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_subdirectory(android/platform)
+
+
+# Compile the original Android platform implementations against a pinned
+# LeviLamina header snapshot. This is a source-compatibility check only; it does
+# not build or link the complete loader/runtime.
+set(LEVI_SOURCE_DIR "" CACHE PATH "Path to a LeviLamina source checkout")
+if(LEVI_SOURCE_DIR)
+    if(NOT EXISTS "${LEVI_SOURCE_DIR}/src/common/common/ll/api/utils/SystemUtils.h")
+        message(FATAL_ERROR "LEVI_SOURCE_DIR does not point to a LeviLamina source tree")
+    endif()
+    add_subdirectory(port/check)
+endif()
