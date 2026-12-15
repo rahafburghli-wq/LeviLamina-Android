@@ -31,6 +31,7 @@ add_library(levilamina_android_overlay_compile OBJECT
     ../src/common/android/ll/api/memory/Symbol_android.cpp
     ../src/common/android/ll/api/thread/GlobalThreadPauser_android.cpp
     ../src/common/android/ll/api/io/FileUtils_android.cpp
+    ../src/common/android/ll/core/io/Output_android.cpp
 )
 
 target_compile_features(levilamina_android_overlay_compile PRIVATE cxx_std_23)
@@ -38,6 +39,7 @@ target_compile_definitions(levilamina_android_overlay_compile PRIVATE _LIBCPP_ST
 
 target_include_directories(levilamina_android_overlay_compile PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/include"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../android/platform/include"
     "${LEVI_SOURCE_DIR}/src/common/common"
     "${LEVI_SOURCE_DIR}/src/client/common"
     "${LEVI_SOURCE_DIR}/src/server/common"
