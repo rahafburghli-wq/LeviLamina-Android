@@ -10,7 +10,7 @@ This is not an official LeviMC project and is not affiliated with Mojang or Micr
 
 - An Android NDK/CMake platform target for ARM64.
 - Original Android implementations for ELF module lookup, dynamic libraries, filesystem access, thread naming and memory protection in the upstream overlay.
-- A GitHub Actions check that compiles the overlay against a pinned LeviLamina header snapshot.
+- A GitHub Actions check that compiles the overlay against pinned LeviLamina API headers. Narrow test-only shims isolate unrelated generated Bedrock/reflection helpers; this does not verify the full core build.
 - Architecture and compatibility audit notes for the upstream Windows-specific code.
 
 The platform target is only a build probe and a starting point for Android-specific code. **It is not the LeviLamina runtime, does not hook Minecraft, and must not be installed as a mod.**
