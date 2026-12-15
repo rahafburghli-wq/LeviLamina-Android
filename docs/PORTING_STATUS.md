@@ -11,16 +11,16 @@ Last reviewed: 2026-12-15
 | GitHub repository | Done | Public Android-only workspace |
 | Android NDK / CMake scaffold | Added | ARM64-only compile target |
 | Android logcat utility | Added | Small platform utility, not the full logger |
-| Android system utilities | Authored | ELF module lookup, dynamic loading, OS/time/locale helpers; source compile check pending |
-| Android memory adapter | Authored | mprotect-based protection changes; no thread suspension; unsafe for live patching until proven |
-| Android thread names | Authored | Current-thread pthread naming only |
-| Android filesystem helpers | Authored | Standard reads/writes; PE version metadata not applicable |
-| CI workflow | Added | Android NDK setup works; adapter compile check uses real upstream API headers plus narrow test-only helper shims |
+| Android system utilities | Compiled | ELF module lookup, dynamic loading, OS/time/locale; executable image range narrowed to ELF RX segment |
+| Android memory adapter | Compiled | mprotect protection changes; no thread suspension; runtime code patching remains unvalidated |
+| Android thread names | Compiled | Current-thread pthread naming only |
+| Android filesystem helpers | Compiled | Standard reads/writes; PE version metadata not applicable |
+| CI workflow | Passing | Adapter compile check against pinned LeviLamina APIs and Android PreLoader 0.2.3 headers; test-only shims cover unrelated generated Bedrock headers |
 | Upstream source inventory | Started | See [UPSTREAM_AUDIT.md](UPSTREAM_AUDIT.md); Windows x64 is the upstream target at the pinned snapshot |
-| Android PreLoader integration | Not started | Public Android loader exists; API/lifecycle bridge still required |
+| Android PreLoader API bridge | Compiled | Hook bridge plus compile-only PL_REGISTER_MOD lifecycle probe; actual LeviLamina entrypoint is not implemented |
 | LeviLamina core port | Not started | No upstream core implementation is built here yet |
 | Android Bedrock runtime data | Blocked | Must obtain data matching the Android 1.26.70 client binary |
-| ARM64 hook and symbol layer | Not started | Requires exact binary/version validation |
+| ARM64 hook and symbol layer | Partial | pl::memory hook/unhook bridge and dynamic-symbol lookup; no hidden-symbol resolver or thread suspension |
 | LeviLamina API compatibility | Not started | pl lifecycle hooks alone are not the complete ll API |
 | On-device test | Not started | No package is ready to install |
 
@@ -34,18 +34,21 @@ Last reviewed: 2026-12-15
 
 ## Immediate next milestones
 
-### M1 — Reproducible native build
+### M1 — Reproducible Android adapter build
 
 - [x] Add an Android-only CMake target.
 - [x] Add an ARM64 compile workflow.
 - [x] Confirm the minimal Android platform target builds.
-- [ ] Confirm the first upstream-header adapter compile succeeds.
+- [x] Compile Android system, file, thread, allocator, memory, hook and symbol adapters against pinned API headers.
+- [x] Compile-check the Android PreLoader 0.2.3 lifecycle registration contract.
+- [ ] Link the full LeviLamina core and runtime.
 - [ ] Add a minimal native test harness.
 
 ### M2 — Loader contract
 
 - [ ] Confirm the exact PreLoader version bundled by the target LeviLauncher release.
-- [ ] Confirm supported lifecycle registration and exported symbols.
+- [x] Confirm the public PL_REGISTER_MOD lifecycle symbol and phase signatures at compile time.
+- [ ] Implement and load the actual LeviLamina PLGetModRegistration entrypoint.
 - [ ] Build and load a minimal harmless test mod through the real launcher path.
 - [ ] Record logcat output and clean unload behavior.
 
@@ -53,13 +56,14 @@ Last reviewed: 2026-12-15
 
 - [x] Inventory the first Windows-specific platform implementations.
 - [ ] Complete the full source inventory.
-- [ ] Replace Windows-only platform services.
+- [x] Implement the first Android platform, allocator, symbol and hook bridge adapters.
+- [ ] Replace remaining Windows-only platform services in the actual core build.
 - [ ] Define the first supported ll API subset.
 - [ ] Add API-level compile and runtime tests.
 
 ### M4 — Minecraft 1.26.70 Android runtime
 
-- [ ] Obtain matching Android client runtime data.
+- [ ] Obtain matching Android 1.26.70 client runtime data; inspected upstream client data currently targets Windows x64 only.
 - [ ] Verify ARM64 signatures and symbol locations.
 - [ ] Validate hooks in isolated tests.
 - [ ] Test world entry, world exit and repeated load/unload cycles.
