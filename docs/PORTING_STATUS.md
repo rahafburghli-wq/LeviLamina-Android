@@ -20,7 +20,7 @@ Last reviewed: 2026-12-15
 | Android PreLoader API bridge | Compiled | Hook bridge plus compile-only PL_REGISTER_MOD lifecycle probe; actual LeviLamina entrypoint is not implemented |
 | LeviLamina core port | Not started | No upstream core implementation is built here yet |
 | Android Bedrock runtime data | Blocked | Must obtain data matching the Android 1.26.70 client binary |
-| ARM64 hook and symbol layer | Partial | pl::memory hook/unhook bridge and dynamic-symbol lookup; no hidden-symbol resolver or thread suspension |
+| ARM64 hook, symbol and signature layer | Partial | pl::memory hook/unhook bridge, exported ELF symbol lookup and wildcard SignatureView scanner; no hidden-symbol resolver or thread suspension |
 | LeviLamina API compatibility | Not started | pl lifecycle hooks alone are not the complete ll API |
 | On-device test | Not started | No package is ready to install |
 
