@@ -39,7 +39,7 @@ struct ModuleInfo {
     std::string path;
 };
 
-int collectModule(dl_phdr_info const* info, size_t, void* opaque) {
+int collectModule(dl_phdr_info* info, size_t, void* opaque) {
     auto& modules = *static_cast<std::vector<ModuleInfo>*>(opaque);
     ModuleInfo module;
     module.base = reinterpret_cast<void*>(info->dlpi_addr);
