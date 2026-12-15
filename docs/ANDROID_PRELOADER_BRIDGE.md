@@ -23,6 +23,7 @@ The PreLoader project exposes a C++ lifecycle registration symbol through PL_REG
 | MemoryAllocator_android.cpp dual mapping | Creates separate RW and RX mappings from memfd_create | Android may deny executable mapping; failures throw rather than silently falling back |
 | Hook_android.cpp | Bridges ll::memory::hook and unhook to pl::memory::hook and unhook | SaveNone only; register-save options are unsupported |
 | Symbol_android.cpp | Looks up dynamic symbols via RTLD_DEFAULT, then libminecraftpe.so | Does not resolve stripped/local ELF symbols or provide a debug-symbol provider |
+| Signature_android.cpp | Wildcard byte-pattern scanner over the supplied ELF image span | The pattern implementation is portable, but target signatures and offsets still need Android 1.26.70 runtime data |
 | ThreadName_android.cpp | Current-thread names via pthread APIs | Cross-thread std::thread::id mapping is unsupported |
 | GlobalThreadPauser_android.cpp | Defines the generic type's symbols | It is intentionally a no-op; shouldHookSuspendThreads() is false on Android |
 | FileUtils_android.cpp | Standard filesystem reads and writes | Windows PE VERSIONINFO is not present in ELF; getVersion() returns no value |
