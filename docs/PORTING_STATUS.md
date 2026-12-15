@@ -29,7 +29,7 @@ Last reviewed: 2026-12-15
 - Minecraft Bedrock: 1.26.70
 - Android ABI: arm64-v8a
 - Native language: C++20
-- Build: Android NDK + CMake
+- Build: Android NDK r30 LTS + CMake
 - Loader integration target: Android PreLoader in the LeviLauncher environment
 
 ## Immediate next milestones
