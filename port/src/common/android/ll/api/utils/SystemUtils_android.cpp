@@ -9,6 +9,8 @@
 #include <algorithm>
 #include <cerrno>
 #include <clocale>
+#include <chrono>
+#include <cstdint>
 #include <cstdlib>
 #include <cstring>
 #include <ctime>
@@ -17,6 +19,14 @@
 #include <string>
 #include <system_error>
 #include <vector>
+
+namespace ll::internal {
+void* getCurrentModuleHandle() noexcept {
+    Dl_info info{};
+    auto* address = __builtin_return_address(0);
+    return dladdr(address, &info) != 0 ? info.dli_fbase : nullptr;
+}
+} // namespace ll::internal
 
 namespace ll::inline utils::sys_utils {
 namespace {
@@ -73,14 +83,6 @@ std::string modulePathForHandle(void* handle) {
 }
 
 } // namespace
-
-namespace internal {
-void* getCurrentModuleHandle() noexcept {
-    Dl_info info{};
-    auto* address = __builtin_return_address(0);
-    return dladdr(address, &info) != 0 ? info.dli_fbase : nullptr;
-}
-} // namespace internal
 
 HandleT getModuleHandle(void* addr) {
     if (!addr) {
