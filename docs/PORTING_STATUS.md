@@ -4,15 +4,19 @@ Last reviewed: 2026-12-15
 
 ## Current state
 
-**Scaffold only. There is no working LeviLamina Android runtime or installable release yet.**
+**Early porting code exists, but there is no working LeviLamina Android runtime or installable release yet.**
 
 | Area | State | Notes |
 | --- | --- | --- |
 | GitHub repository | Done | Public Android-only workspace |
 | Android NDK / CMake scaffold | Added | ARM64-only compile target |
 | Android logcat utility | Added | Small platform utility, not the full logger |
-| CI workflow | Added | Must run once on GitHub Actions |
-| Upstream source inventory | Started | Windows x64 is the upstream supported build target at the reviewed snapshot |
+| Android system utilities | Authored | ELF module lookup, dynamic loading, OS/time/locale helpers; source compile check pending |
+| Android memory adapter | Authored | mprotect-based protection changes; no thread suspension; unsafe for live patching until proven |
+| Android thread names | Authored | Current-thread pthread naming only |
+| Android filesystem helpers | Authored | Standard reads/writes; PE version metadata not applicable |
+| CI workflow | Added | Android NDK setup works; upstream-header adapter compile is being validated |
+| Upstream source inventory | Started | See [UPSTREAM_AUDIT.md](UPSTREAM_AUDIT.md); Windows x64 is the upstream target at the pinned snapshot |
 | Android PreLoader integration | Not started | Public Android loader exists; API/lifecycle bridge still required |
 | LeviLamina core port | Not started | No upstream core implementation is built here yet |
 | Android Bedrock runtime data | Blocked | Must obtain data matching the Android 1.26.70 client binary |
@@ -34,7 +38,8 @@ Last reviewed: 2026-12-15
 
 - [x] Add an Android-only CMake target.
 - [x] Add an ARM64 compile workflow.
-- [ ] Confirm the first GitHub Actions run succeeds.
+- [x] Confirm the minimal Android platform target builds.
+- [ ] Confirm the first upstream-header adapter compile succeeds.
 - [ ] Add a minimal native test harness.
 
 ### M2 — Loader contract
@@ -46,7 +51,8 @@ Last reviewed: 2026-12-15
 
 ### M3 — LeviLamina core adaptation
 
-- [ ] Inventory portable and Windows-specific upstream code.
+- [x] Inventory the first Windows-specific platform implementations.
+- [ ] Complete the full source inventory.
 - [ ] Replace Windows-only platform services.
 - [ ] Define the first supported ll API subset.
 - [ ] Add API-level compile and runtime tests.
