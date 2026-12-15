@@ -23,9 +23,20 @@ jobs:
           SDK_ROOT="$ANDROID_HOME"
           if [ -z "$SDK_ROOT" ]; then SDK_ROOT="$ANDROID_SDK_ROOT"; fi
           if [ -z "$SDK_ROOT" ]; then SDK_ROOT="/usr/local/lib/android/sdk"; fi
+
+          SDK_MANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager -print -quit)"
+          if [ -z "$SDK_MANAGER" ]; then
+            echo "Could not locate sdkmanager under $SDK_ROOT/cmdline-tools"
+            exit 1
+          fi
+
           echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
-          echo "$SDK_ROOT/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
-          yes | sdkmanager --sdk_root="$SDK_ROOT" --install "ndk;27.2.12479018" || test -d "$SDK_ROOT/ndk/27.2.12479018"
+          echo "$(dirname "$SDK_MANAGER")" >> "$GITHUB_PATH"
+
+          # sdkmanager accepts the Android SDK licenses through stdin.
+          set +o pipefail
+          yes | "$SDK_MANAGER" --sdk_root="$SDK_ROOT" --install "ndk;27.2.12479018"
+          set -o pipefail
 
       - name: Configure ARM64 target
         shell: bash
