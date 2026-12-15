@@ -71,7 +71,7 @@ std::string SymbolView::toString() const {
     return std::string(raw());
 }
 
-FuncPtr resolveSymbol(char const* symbol) {
+void* resolveSymbol(char const* symbol) {
     return symbol ? resolveDynamicSymbol(symbol) : nullptr;
 }
 
