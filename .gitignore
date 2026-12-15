@@ -1,0 +1,12 @@
+.gradle/
+.cxx/
+build/
+cmake-build-*/
+out/
+*.o
+*.a
+*.so
+*.apk
+*.aab
+*.log
+.DS_Store
