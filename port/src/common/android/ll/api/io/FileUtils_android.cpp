@@ -10,7 +10,7 @@ namespace ll::inline utils::file_utils {
 namespace fs = std::filesystem;
 
 fs::path u8path(std::string_view src) {
-    return fs::u8path(src.begin(), src.end());
+    return fs::path(src);
 }
 
 std::optional<std::string> readFile(fs::path const& filePath, bool isBinary) {
@@ -24,10 +24,10 @@ std::optional<std::string> readFile(fs::path const& filePath, bool isBinary) {
         return {};
     }
 
-    std::string contents(
-        std::istreambuf_iterator<char>(input),
-        std::istreambuf_iterator<char>()
-    );
+    std::string contents{
+        std::istreambuf_iterator<char>{input},
+        std::istreambuf_iterator<char>{}
+    };
     if (input.bad()) {
         return {};
     }
