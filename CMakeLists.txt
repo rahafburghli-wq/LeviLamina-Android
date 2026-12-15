@@ -28,9 +28,13 @@ add_subdirectory(android/platform)
 # LeviLamina header snapshot. This is a source-compatibility check only; it does
 # not build or link the complete loader/runtime.
 set(LEVI_SOURCE_DIR "" CACHE PATH "Path to a LeviLamina source checkout")
+set(PRELOADER_ANDROID_SOURCE_DIR "" CACHE PATH "Path to an Android PreLoader source checkout")
 if(LEVI_SOURCE_DIR)
     if(NOT EXISTS "${LEVI_SOURCE_DIR}/src/common/common/ll/api/utils/SystemUtils.h")
         message(FATAL_ERROR "LEVI_SOURCE_DIR does not point to a LeviLamina source tree")
+    endif()
+    if(NOT EXISTS "${PRELOADER_ANDROID_SOURCE_DIR}/include/pl/memory/Hook.hpp")
+        message(FATAL_ERROR "PRELOADER_ANDROID_SOURCE_DIR must point to PreLoader Android 0.2.3 or compatible")
     endif()
     add_subdirectory(port/check)
 endif()
