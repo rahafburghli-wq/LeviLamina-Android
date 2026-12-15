@@ -1,3 +1,4 @@
+#include "mc/platform/brstd/function_ref.h"
 #include "ll/api/thread/ThreadName.h"
 
 #include <pthread.h>
