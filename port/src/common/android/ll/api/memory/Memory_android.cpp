@@ -100,6 +100,9 @@ void modify(void* ptr, size_t len, brstd::function_ref<void()> callback) {
     const auto address = reinterpret_cast<std::uintptr_t>(ptr);
     const auto begin = address - (address % pageSize);
     const auto rawEnd = address + len;
+    if (rawEnd > std::numeric_limits<std::uintptr_t>::max() - (pageSize - 1)) {
+        throw std::invalid_argument("Memory range overflows page alignment");
+    }
     const auto end = ((rawEnd + pageSize - 1) / pageSize) * pageSize;
 
     auto originalRanges = findProtectionRanges(begin, end);
