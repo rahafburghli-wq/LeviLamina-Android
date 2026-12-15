@@ -50,6 +50,7 @@ target_compile_features(levilamina_android_overlay_compile PRIVATE cxx_std_23)
 target_compile_definitions(levilamina_android_overlay_compile PRIVATE _LIBCPP_STD_VER=23)
 
 target_include_directories(levilamina_android_overlay_compile PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/include"
     "${LEVI_SOURCE_DIR}/src/common/common"
     "${LEVI_SOURCE_DIR}/src/client/common"
     "${LEVI_SOURCE_DIR}/src/server/common"
