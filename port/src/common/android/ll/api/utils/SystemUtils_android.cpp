@@ -36,6 +36,8 @@ struct ModuleInfo {
     void* base{};
     std::uintptr_t begin{static_cast<std::uintptr_t>(-1)};
     std::uintptr_t end{};
+    std::uintptr_t executableBegin{static_cast<std::uintptr_t>(-1)};
+    std::uintptr_t executableEnd{};
     std::string path;
 };
 
@@ -56,6 +58,10 @@ int collectModule(dl_phdr_info* info, size_t, void* opaque) {
         const auto end = begin + static_cast<std::uintptr_t>(header.p_memsz);
         module.begin = std::min(module.begin, begin);
         module.end = std::max(module.end, end);
+        if ((header.p_flags & PF_X) != 0) {
+            module.executableBegin = std::min(module.executableBegin, begin);
+            module.executableEnd = std::max(module.executableEnd, end);
+        }
     }
 
     if (module.begin != static_cast<std::uintptr_t>(-1) && module.end > module.begin) {
@@ -118,9 +124,18 @@ std::span<std::byte> getImageRange(std::string_view name) {
     const std::string wanted = name.empty() ? "libminecraftpe.so" : std::string(name);
     for (auto const& module : loadedModules()) {
         if (module.path.find(wanted) != std::string::npos) {
+            // LeviLamina signatures resolve executable routines. Returning
+            // the RX PT_LOAD segment avoids scanning gaps between separate
+            // ELF mappings as if they were one contiguous PE image.
+            const auto begin = module.executableEnd > module.executableBegin
+                ? module.executableBegin
+                : module.begin;
+            const auto end = module.executableEnd > module.executableBegin
+                ? module.executableEnd
+                : module.end;
             return {
-                reinterpret_cast<std::byte*>(module.begin),
-                static_cast<std::size_t>(module.end - module.begin)
+                reinterpret_cast<std::byte*>(begin),
+                static_cast<std::size_t>(end - begin)
             };
         }
     }
