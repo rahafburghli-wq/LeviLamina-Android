@@ -40,13 +40,13 @@ Last reviewed: 2026-12-15
 - [x] Add an ARM64 compile workflow.
 - [x] Confirm the minimal Android platform target builds.
 - [x] Compile Android system, file, thread, allocator, memory, hook and symbol adapters against pinned API headers.
-- [x] Compile-check the Android PreLoader 0.2.3 lifecycle registration contract.
+- [x] Compile-check the Android PreLoader lifecycle registration contract against the exact cc08b40a submodule commit referenced by the unlocked LeviLauncher source.
 - [ ] Link the full LeviLamina core and runtime.
 - [ ] Add a minimal native test harness.
 
 ### M2 — Loader contract
 
-- [ ] Confirm the exact PreLoader version bundled by the target LeviLauncher release.
+- [x] Confirm the PreLoader submodule commit used by the unlocked LeviLauncher source (cc08b40a); the specific installed v1.7.8 APK/source pairing still needs confirmation.
 - [x] Confirm the public PL_REGISTER_MOD lifecycle symbol and phase signatures at compile time.
 - [ ] Implement and load the actual LeviLamina PLGetModRegistration entrypoint.
 - [ ] Build and load a minimal harmless test mod through the real launcher path.
