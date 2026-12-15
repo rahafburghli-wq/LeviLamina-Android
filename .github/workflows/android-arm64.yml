@@ -38,7 +38,14 @@ jobs:
           yes | "$SDK_MANAGER" --sdk_root="$SDK_ROOT" --install "ndk;27.2.12479018"
           set -o pipefail
 
-      - name: Configure ARM64 target
+      - name: Checkout pinned LeviLamina headers
+        uses: actions/checkout@v4
+        with:
+          repository: LiteLDev/LeviLamina
+          ref: f77f0159e1b104022b2ccdc8b6143557149fe412
+          path: upstream
+
+      - name: Configure ARM64 targets
         shell: bash
         run: |
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
@@ -46,6 +53,7 @@ jobs:
             -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake" \
             -DANDROID_ABI=arm64-v8a \
             -DANDROID_PLATFORM=android-26 \
+            -DLEVI_SOURCE_DIR="$GITHUB_WORKSPACE/upstream" \
             -DCMAKE_BUILD_TYPE=Release
 
       - name: Build
