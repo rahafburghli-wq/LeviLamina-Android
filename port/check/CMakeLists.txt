@@ -25,6 +25,7 @@ add_library(levilamina_android_overlay_compile OBJECT
     ../src/common/android/ll/api/utils/SystemUtils_android.cpp
     ../src/common/android/ll/api/thread/ThreadName_android.cpp
     ../src/common/android/ll/api/memory/Memory_android.cpp
+    ../src/common/android/ll/api/memory/Signature_android.cpp
     ../src/common/android/ll/api/memory/MemoryAllocator_android.cpp
     ../src/common/android/ll/api/memory/Hook_android.cpp
     ../src/common/android/ll/api/memory/Symbol_android.cpp
