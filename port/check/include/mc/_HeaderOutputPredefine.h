@@ -19,6 +19,13 @@
 #include "fmt/format.h"
 #include "fmt/std.h"
 
+namespace nonstd {
+template <class T, class... Args>
+unexpected_type<T> make_unexpected(std::in_place_t, Args&&... args) {
+    return make_unexpected<T>(T(std::forward<Args>(args)...));
+}
+} // namespace nonstd
+
 #include <cstddef>
 #include <cstdint>
 #include <functional>
