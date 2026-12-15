@@ -8,9 +8,10 @@ This is not an official LeviMC project and is not affiliated with Mojang or Micr
 
 ## What exists today
 
-- A minimal Android NDK/CMake platform target for checking the ARM64 toolchain.
-- Initial architecture notes based on the public upstream LeviLamina build and the public Android PreLoader project.
-- A GitHub Actions workflow that compiles the platform target for Android ARM64.
+- An Android NDK/CMake platform target for ARM64.
+- Original Android implementations for ELF module lookup, dynamic libraries, filesystem access, thread naming and memory protection in the upstream overlay.
+- A GitHub Actions check that compiles the overlay against a pinned LeviLamina header snapshot.
+- Architecture and compatibility audit notes for the upstream Windows-specific code.
 
 The platform target is only a build probe and a starting point for Android-specific code. **It is not the LeviLamina runtime, does not hook Minecraft, and must not be installed as a mod.**
 
@@ -34,7 +35,9 @@ There is also a separate official-organization project, [preloader-android](http
 
 ## Repository map
 
-- `android/platform/` — small Android-only platform utilities and NDK compile probe.
+- `android/platform/` — small Android-only platform utility and NDK compile probe.
+- `port/src/common/android/` — Android implementations intended for the matching upstream source roots.
+- `port/check/` — CMake source-compatibility check against pinned upstream headers.
 - `docs/ARCHITECTURE.md` — port architecture and integration boundaries.
 - `docs/PORTING_STATUS.md` — tracked milestones and blockers.
 - `docs/BUILDING.md` — local and CI build instructions.
