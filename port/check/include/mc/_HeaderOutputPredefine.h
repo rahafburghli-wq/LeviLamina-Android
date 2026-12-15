@@ -14,6 +14,11 @@
 #include "ll/api/base/StdInt.h"
 #include "mc/platform/brstd/function_ref.h"
 
+#define nsel_CONFIG_SELECT_EXPECTED 1
+#include "nonstd/expected.hpp"
+#include "fmt/format.h"
+#include "fmt/std.h"
+
 #include <cstddef>
 #include <cstdint>
 #include <functional>
