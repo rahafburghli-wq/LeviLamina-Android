@@ -34,10 +34,11 @@ The following source files use Win32 APIs and need Android equivalents or delibe
 | `src/common/common/ll/api/memory/win/Memory.cpp` | `VirtualProtect` | Bionic `mprotect` plus original protection restoration |
 | `src/common/common/ll/api/thread/ThreadName_win.cpp` | Win32 thread handles and MSVC-specific thread ID extraction | pthread naming API with documented current-thread-only support initially |
 | `src/common/common/ll/api/io/win/FileUtils.cpp` | PE VERSIONINFO resources | Standard filesystem I/O; no fabricated PE version metadata for ELF |
+| `src/common/common/ll/core/io/Output_win.cpp` | `WriteConsoleW`, Win32 console handles and `_isatty` | Route LeviLamina default console output to Android logcat |
 | `src/client/common/ll/core/main_win.cpp` | `DllMain`, Windows client hooks and Windows pack/runtime assumptions | Android PreLoader lifecycle bridge and separately validated Bedrock ARM64 hook entry points |
 | `src/common/common/ll/core/CrashLogger_win.cpp` | Windows crash dump APIs | Android tombstone/logcat integration or an explicit initial exclusion |
 
-Additional Win32-only files are discovered through the upstream code search for `windows.h`, `VirtualProtect`, `LoadLibrary` and `CreateFile`. They must be inventoried before compiling the full core.
+Other areas requiring a later targeted audit include Windows-only error/stacktrace/font helpers, client startup assumptions and external platform dependencies. Do not infer that every `mc/win` header is part of the LeviLamina core port: many are generated Bedrock API declarations and will only be needed if referenced by compiled core sources.
 
 ## Existing upstream source-layout opportunity
 
@@ -58,9 +59,10 @@ The original port files in this repository are stored under `port/src/common/and
 - `Signature_android.cpp` implements wildcard byte-pattern scanning within a supplied span. It is compiled against the upstream `SignatureView` API, but the game-specific patterns/offsets still require runtime-data validation.
 - `ThreadName_android.cpp` implements current-thread names using pthread APIs. `GlobalThreadPauser_android.cpp` is a no-op because safe global suspension is not exposed.
 - `FileUtils_android.cpp` implements standard filesystem reads/writes. PE version-resource lookup returns no value on Android.
+- `Output_android.cpp` implements upstream `ll::io::defaultOutputImpl` by sending core console output to the Android logcat helper.
 - `PreLoaderLifecycleCompileCheck.cpp` verifies the PL C++ lifecycle registration shape at compile time only.
 
-CI passes for these adapters against pinned upstream LeviLamina and Android PreLoader 0.2.3 public headers. The check uses narrow test-only shims for generated Bedrock headers. It is not a full core build.
+CI compile-checks these adapters against pinned upstream LeviLamina and Android PreLoader headers. The PreLoader pin is the exact `cc08b40a31471d3e2dedb267f5f17b28da2b0604` submodule commit referenced by the unlocked launcher source. The check uses narrow test-only shims for generated Bedrock headers. It is not a full core build.
 
 ## Remaining integration gates
 
