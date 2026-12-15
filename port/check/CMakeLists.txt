@@ -58,3 +58,25 @@ target_compile_options(levilamina_android_overlay_compile PRIVATE
 
 # Avoid building the optional fmt OS utility library in this declaration-only
 # check; the upstream headers only need fmt's include files.
+
+
+# Link-only native probe for the core output adapter and Android logcat
+# library. This is built for arm64-v8a in CI but is not run on the CI host.
+add_executable(levilamina_android_output_link_check
+    AndroidOutputLinkCheck.cpp
+    ../src/common/android/ll/core/io/Output_android.cpp
+)
+
+target_compile_features(levilamina_android_output_link_check PRIVATE cxx_std_20)
+target_include_directories(levilamina_android_output_link_check PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../android/platform/include"
+    "${LEVI_SOURCE_DIR}/src/common/common"
+)
+target_link_libraries(levilamina_android_output_link_check PRIVATE
+    LeviLaminaAndroid::Platform
+)
+target_compile_options(levilamina_android_output_link_check PRIVATE
+    -Wall
+    -Wextra
+    -Wpedantic
+)
