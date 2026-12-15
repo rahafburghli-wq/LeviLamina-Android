@@ -7,7 +7,7 @@ Last updated: 2026-12-15
 The compile check uses these source snapshots:
 
 - LeviLamina: f77f0159e1b104022b2ccdc8b6143557149fe412
-- Android PreLoader: 0.2.3
+- Android PreLoader: cc08b40a31471d3e2dedb267f5f17b28da2b0604 (submodule commit in the unlocked LeviLauncher source)
 - Android NDK: 30.0.16248370
 - ABI/API: arm64-v8a, Android API 26 minimum
 
@@ -30,7 +30,7 @@ The PreLoader project exposes a C++ lifecycle registration symbol through PL_REG
 
 ## Compile-time scope
 
-GitHub Actions compiles the Android adapter sources against pinned LeviLamina public API headers and the pinned Android PreLoader public headers. A narrow, compile-check-only shim substitutes the generated Bedrock include umbrella and unrelated helper APIs; it is not copied into a runtime build.
+GitHub Actions compiles the Android adapter sources against pinned LeviLamina public API headers and the Android PreLoader public headers from the launcher submodule commit. A narrow, compile-check-only shim substitutes the generated Bedrock include umbrella and unrelated helper APIs; it is not copied into a runtime build.
 
 PreLoaderLifecycleCompileCheck.cpp checks that the current PL_REGISTER_MOD C++ lifecycle macro and load/enable/disable/unload signatures compile. It is not the actual LeviLamina entrypoint and does not initialize Minecraft.
 
