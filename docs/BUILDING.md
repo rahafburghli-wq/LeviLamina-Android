@@ -3,7 +3,7 @@
 ## Requirements
 
 - Android SDK
-- Android NDK 27.2.12479018 (the CI-pinned version)
+- Android NDK 30.0.16248370 (the CI-pinned version)
 - CMake 3.22 or newer
 - Ninja (recommended)
 - Git
