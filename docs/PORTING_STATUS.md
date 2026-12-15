@@ -10,7 +10,8 @@ Last reviewed: 2026-12-15
 | --- | --- | --- |
 | GitHub repository | Done | Public Android-only workspace |
 | Android NDK / CMake scaffold | Added | ARM64-only compile target |
-| Android logcat utility | Added | Small platform utility, not the full logger |
+| Android logcat utility | Compiled | Low-level Android logcat writer |
+| Android core console-output adapter | Compiled | Implements upstream `ll::io::defaultOutputImpl` by forwarding core output to logcat; compile-checked, not yet linked into the full core |
 | Android system utilities | Compiled | ELF module lookup, dynamic loading, OS/time/locale; executable image range narrowed to ELF RX segment |
 | Android memory adapter | Compiled | mprotect protection changes; no thread suspension; runtime code patching remains unvalidated |
 | Android thread names | Compiled | Current-thread pthread naming only |
@@ -41,6 +42,7 @@ Last reviewed: 2026-12-15
 - [x] Confirm the minimal Android platform target builds.
 - [x] Compile Android system, file, thread, allocator, memory, hook and symbol adapters against pinned API headers.
 - [x] Compile-check the Android PreLoader lifecycle registration contract against the exact cc08b40a submodule commit referenced by the unlocked LeviLauncher source.
+- [x] Compile-check Android core console output forwarding to logcat.
 - [ ] Link the full LeviLamina core and runtime.
 - [ ] Add a minimal native test harness.
 
