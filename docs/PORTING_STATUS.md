@@ -15,7 +15,7 @@ Last reviewed: 2026-12-15
 | Android memory adapter | Authored | mprotect-based protection changes; no thread suspension; unsafe for live patching until proven |
 | Android thread names | Authored | Current-thread pthread naming only |
 | Android filesystem helpers | Authored | Standard reads/writes; PE version metadata not applicable |
-| CI workflow | Added | Android NDK setup works; upstream-header adapter compile is being validated |
+| CI workflow | Added | Android NDK setup works; adapter compile check uses real upstream API headers plus narrow test-only helper shims |
 | Upstream source inventory | Started | See [UPSTREAM_AUDIT.md](UPSTREAM_AUDIT.md); Windows x64 is the upstream target at the pinned snapshot |
 | Android PreLoader integration | Not started | Public Android loader exists; API/lifecycle bridge still required |
 | LeviLamina core port | Not started | No upstream core implementation is built here yet |
