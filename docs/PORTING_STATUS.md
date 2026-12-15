@@ -15,7 +15,7 @@ Last reviewed: 2026-12-15
 | Android memory adapter | Compiled | mprotect protection changes; no thread suspension; runtime code patching remains unvalidated |
 | Android thread names | Compiled | Current-thread pthread naming only |
 | Android filesystem helpers | Compiled | Standard reads/writes; PE version metadata not applicable |
-| CI workflow | Passing | Adapter compile check against pinned LeviLamina APIs and Android PreLoader 0.2.3 headers; test-only shims cover unrelated generated Bedrock headers |
+| CI workflow | Passing | Adapter compile check against pinned LeviLamina APIs and Android PreLoader cc08b40a (launcher submodule) headers; test-only shims cover unrelated generated Bedrock headers |
 | Upstream source inventory | Started | See [UPSTREAM_AUDIT.md](UPSTREAM_AUDIT.md); Windows x64 is the upstream target at the pinned snapshot |
 | Android PreLoader API bridge | Compiled | Hook bridge plus compile-only PL_REGISTER_MOD lifecycle probe; actual LeviLamina entrypoint is not implemented |
 | LeviLamina core port | Not started | No upstream core implementation is built here yet |
