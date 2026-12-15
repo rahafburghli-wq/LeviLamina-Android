@@ -9,8 +9,10 @@ This is not an official LeviMC project and is not affiliated with Mojang or Micr
 ## What exists today
 
 - An Android NDK/CMake platform target for ARM64.
-- Original Android implementations for ELF module lookup, dynamic libraries, filesystem access, thread naming and memory protection in the upstream overlay.
-- A GitHub Actions check that compiles the overlay against pinned LeviLamina API headers. Narrow test-only shims isolate unrelated generated Bedrock/reflection helpers; this does not verify the full core build.
+- Android implementations for ELF module lookup, dynamic libraries, filesystem access, pthread naming, Bionic allocation, dual mappings and memory protection.
+- A hook/symbol bridge to Android PreLoader 0.2.3, with explicit limitations around register-save options, hidden ELF symbols and global thread suspension.
+- A GitHub Actions check that compiles the adapters against pinned LeviLamina and Android PreLoader API headers. Narrow test-only shims isolate unrelated generated Bedrock/reflection helpers; this does not verify the full core build.
+- A compile-only check of the PreLoader C++ lifecycle registration contract; the actual LeviLamina entrypoint is still missing.
 - Architecture and compatibility audit notes for the upstream Windows-specific code.
 
 The platform target is only a build probe and a starting point for Android-specific code. **It is not the LeviLamina runtime, does not hook Minecraft, and must not be installed as a mod.**
@@ -40,12 +42,13 @@ There is also a separate official-organization project, [preloader-android](http
 - `port/check/` — CMake source-compatibility check against pinned upstream headers.
 - `docs/ARCHITECTURE.md` — port architecture and integration boundaries.
 - `docs/PORTING_STATUS.md` — tracked milestones and blockers.
+- `docs/ANDROID_PRELOADER_BRIDGE.md` — implemented bridge behavior and limitations.
 - `docs/BUILDING.md` — local and CI build instructions.
 - `.github/workflows/android-arm64.yml` — Android ARM64 compile check.
 
 ## Build status
 
-The first CI job checks that our own Android platform target compiles with the NDK for `arm64-v8a`. Passing that job does **not** mean LeviLamina has been ported. Runtime integration, Minecraft symbols/signatures, Bedrock data, hooks, lifecycle and the `ll::` API still need to be implemented and tested on a real device.
+The adapter CI has passed for Android `arm64-v8a` against pinned LeviLamina API headers and Android PreLoader 0.2.3 headers. Passing that job does **not** mean LeviLamina has been ported. The actual `PLGetModRegistration` entrypoint, full core link, Android 1.26.70 runtime data, Bedrock symbols/signatures and on-device lifecycle tests are still missing.
 
 See [PORTING_STATUS.md](docs/PORTING_STATUS.md) for what is and is not complete.
 
