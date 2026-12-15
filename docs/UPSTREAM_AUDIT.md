@@ -55,6 +55,7 @@ The original port files in this repository are stored under `port/src/common/and
 - `MemoryAllocator_android.cpp` implements Bionic allocation, `malloc_usable_size`, dual RW/RX mappings backed by `memfd_create`, and the Android vtable-index unsupported result.
 - `Hook_android.cpp` bridges the `ll::` hook API to the public Android PreLoader hook API. Only `SaveNone` is supported; register-save options return failure.
 - `Symbol_android.cpp` resolves dynamic ELF symbols only; non-exported/stripped symbols remain unsupported.
+- `Signature_android.cpp` implements wildcard byte-pattern scanning within a supplied span. It is compiled against the upstream `SignatureView` API, but the game-specific patterns/offsets still require runtime-data validation.
 - `ThreadName_android.cpp` implements current-thread names using pthread APIs. `GlobalThreadPauser_android.cpp` is a no-op because safe global suspension is not exposed.
 - `FileUtils_android.cpp` implements standard filesystem reads/writes. PE version-resource lookup returns no value on Android.
 - `PreLoaderLifecycleCompileCheck.cpp` verifies the PL C++ lifecycle registration shape at compile time only.
