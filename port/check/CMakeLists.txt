@@ -17,7 +17,7 @@ FetchContent_Declare(
 FetchContent_Declare(
     boost_pfr
     GIT_REPOSITORY https://github.com/boostorg/pfr.git
-    GIT_TAG 2.1.1
+    GIT_TAG boost-1.88.0
 )
 FetchContent_Declare(
     magic_enum
