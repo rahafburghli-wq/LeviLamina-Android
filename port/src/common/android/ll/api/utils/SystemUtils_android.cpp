@@ -51,8 +51,9 @@ int collectModule(dl_phdr_info* info, size_t, void* opaque) {
             continue;
         }
 
-        const auto begin = static_cast<std::uintptr_t>(info->dlpi_addr) + header.p_vaddr;
-        const auto end = begin + header.p_memsz;
+        const auto begin = static_cast<std::uintptr_t>(info->dlpi_addr)
+            + static_cast<std::uintptr_t>(header.p_vaddr);
+        const auto end = begin + static_cast<std::uintptr_t>(header.p_memsz);
         module.begin = std::min(module.begin, begin);
         module.end = std::max(module.end, end);
     }
