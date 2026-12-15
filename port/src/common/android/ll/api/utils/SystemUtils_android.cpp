@@ -1,3 +1,4 @@
+#include "mc/platform/brstd/function_ref.h"
 #include "ll/api/utils/SystemUtils.h"
 
 #include <android/api-level.h>
