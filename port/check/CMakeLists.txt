@@ -10,10 +10,24 @@ if(NOT fmt_headers_POPULATED)
     FetchContent_Populate(fmt_headers)
 endif()
 
+FetchContent_Declare(
+    gsl_headers
+    GIT_REPOSITORY https://github.com/microsoft/GSL.git
+    GIT_TAG v4.2.0
+)
+FetchContent_GetProperties(gsl_headers)
+if(NOT gsl_headers_POPULATED)
+    FetchContent_Populate(gsl_headers)
+endif()
+
 add_library(levilamina_android_overlay_compile OBJECT
     ../src/common/android/ll/api/utils/SystemUtils_android.cpp
     ../src/common/android/ll/api/thread/ThreadName_android.cpp
     ../src/common/android/ll/api/memory/Memory_android.cpp
+    ../src/common/android/ll/api/memory/MemoryAllocator_android.cpp
+    ../src/common/android/ll/api/memory/Hook_android.cpp
+    ../src/common/android/ll/api/memory/Symbol_android.cpp
+    ../src/common/android/ll/api/thread/GlobalThreadPauser_android.cpp
     ../src/common/android/ll/api/io/FileUtils_android.cpp
 )
 
@@ -28,6 +42,8 @@ target_include_directories(levilamina_android_overlay_compile PRIVATE
     "${LEVI_SOURCE_DIR}/src/common/android"
     "${LEVI_SOURCE_DIR}/src/client/android"
     "${fmt_headers_SOURCE_DIR}/include"
+    "${gsl_headers_SOURCE_DIR}/include"
+    "${PRELOADER_ANDROID_SOURCE_DIR}/include"
 )
 
 target_compile_options(levilamina_android_overlay_compile PRIVATE
