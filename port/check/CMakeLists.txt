@@ -21,6 +21,7 @@ if(NOT gsl_headers_POPULATED)
 endif()
 
 add_library(levilamina_android_overlay_compile OBJECT
+    PreLoaderLifecycleCompileCheck.cpp
     ../src/common/android/ll/api/utils/SystemUtils_android.cpp
     ../src/common/android/ll/api/thread/ThreadName_android.cpp
     ../src/common/android/ll/api/memory/Memory_android.cpp
