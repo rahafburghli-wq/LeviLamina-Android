@@ -31,6 +31,7 @@ add_library(levilamina_android_overlay_compile OBJECT
     ../src/common/android/ll/api/memory/Symbol_android.cpp
     ../src/common/android/ll/api/thread/GlobalThreadPauser_android.cpp
     ../src/common/android/ll/api/io/FileUtils_android.cpp
+    ../src/common/android/ll/api/io/StdoutRedirector_android.cpp
     ../src/common/android/ll/core/io/Output_android.cpp
     ../src/common/android/ll/core/tweak/MemoryOperators_android.cpp
 )
